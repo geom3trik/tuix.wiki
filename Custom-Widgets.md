@@ -6,7 +6,7 @@ Creating your own widgets in tuix is quite easy. There are just 4 steps.
 
 The first step in creating a widget is to define a struct for it. You can have data inside the struct but this data will be local data.
 
-```
+```Rust
 pub struct MyAwesomeWidget {
   pub some_local_data: f32,
 }
@@ -16,7 +16,7 @@ pub struct MyAwesomeWidget {
 
 Techinally this step is optional, but if you've got data inside your widget then it's just good practice.
 
-```
+```Rust
 impl MyAwesomeWidget {
   pub fn new() -> Self {
     MyAwesomeWidget {
@@ -34,7 +34,7 @@ The on_build function has 3 arguments, a mutable reference to self, a mutable re
 
 You might have noticed already that the return type of the on_build function is an associated type. This is because the entity that is returned is the one you have access to when you call the build() function on a widget. However, if a widget is composed of multiple things we might need access to more than one entity. An example of this might be a tab container which has an entity for containing the tabs and an entity for containing the content, and in this case we might change Ret to (Entity, Entity) so we can return both. In this case though, we will just return the single entity which corresponds to the instance of our new widget.
 
-```
+```Rust
 impl BuildHandler for MyAwesomeWidget {
     type Ret = Entity;
     fn on_build(&mut self, state: &mut State, entity: Entity) -> Self::Ret {
