@@ -1,6 +1,8 @@
 # Checkbox
 
-A widget that allows the user to make a binary choice between two mutually exclusive options. 
+A widget that allows the user to make a binary choice between two mutually exclusive options.
+ 
+[[images/checkbox.gif]]
 
 ## Building
 
@@ -20,7 +22,7 @@ checkbox {
     width: 20px;
     height: 20px;
     background-color: white;
-    border-width: 1px;
+    border-width: 2px;
     border-color: black;
     border-radius: 3px;
 }
