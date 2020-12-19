@@ -1,8 +1,6 @@
-# Checkbox
+[[images/checkbox.gif]]
 
 A widget that allows the user to make a binary choice between two mutually exclusive options.
- 
-[[images/checkbox.gif]]
 
 ## Building
 
