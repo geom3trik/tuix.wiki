@@ -4,7 +4,7 @@ A widget that allows the user to make a binary choice between two mutually exclu
 
 ## Building
 
-```
+```Rust
 Switch::new(checked).build(state, parent, |builder| builder);
 ```
 where `checked` is a bool determining the initial state of the checkbox, `true` for checked and `false` for unchecked.
@@ -13,7 +13,7 @@ where `checked` is a bool determining the initial state of the checkbox, `true` 
 
 A switch is composed of two entities, the back with an element id of `switch`, and the front slider with the class `front`. The front entity can be styled using the child selector `switch>.front`. The style when checked can be modified using the `:checked` pseudoclass.
 
-```
+```CSS
 switch {
     left: 20px;
     top: 20px;
