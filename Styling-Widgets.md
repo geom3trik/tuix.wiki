@@ -17,7 +17,7 @@ let button = Button::new().build(state, parent, |builder|
 ```
 
 **(2)** We can set the position and background color of a widget using its entity ID like so:
-```
+```Rust
 let button = Button::new().build(state, parent, |builder| builder);
 
 button.set_left(state, Length::Pixels(50.0)).set_right(Length::Pixels(50.0)).set_background_color(state, Color::rgb(100, 50, 50));
