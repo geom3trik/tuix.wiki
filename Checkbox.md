@@ -1,12 +1,10 @@
-# Checkbox
+[[images/checkbox.gif]]
 
 A widget that allows the user to make a binary choice between two mutually exclusive options.
- 
-[[images/checkbox.gif]]
 
 ## Building
 
-```
+```Rust
 Checkbox::new(checked).build(state, parent, |builder| builder);
 ```
 where `checked` is a bool determining the initial state of the checkbox, `true` for checked and `false` for unchecked.
@@ -17,7 +15,7 @@ The default icon used for the checked state is a checkmark (\u{2713} in the Enty
 
 A checkbox has an element ID of `checkbox`. The style when checked can be modified using the `:checked` pseudoclass.
 
-```
+```CSS
 checkbox {
     width: 20px;
     height: 20px;
