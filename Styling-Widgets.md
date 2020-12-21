@@ -4,7 +4,7 @@ For styling widgets tuix uses a modified subset of CSS.
 
 ### Inline Styles
 
-Style properties can be set directly on a widget, either **(1)** in the builder or **(2)** on the entity ID.
+Style properties can be set directly on a widget, either **(1)** in the builder or **(2)** on the entity ID. This sets the propertiesa as inline, which means they are not overidden by CSS styling.
 
 **(1)** We can set the position and background color of a widget within the builder like so:
 ```Rust
@@ -25,13 +25,17 @@ button.set_left(state, Length::Pixels(50.0)).set_right(Length::Pixels(50.0)).set
 This is possible thanks to the `PropSet` trait, which is implemented for Entity. The main difference here is that the state must be passed to each setter function as well as the value. 
 
 ### CSS Styles
-
-
+Tuix also supports a subset of CSS to style widgets. We can acheive the same styling as above with the following CSS:
+```CSS
+button {
+    left: 50px;
+    top: 50px;
+    background-color: #643232;
+}
+```
 
 ## Supported Style Properties
 
 // Table of supported properties here
 // Property, Values, Default, Animatable
-
-## Transitions and Animations
 
