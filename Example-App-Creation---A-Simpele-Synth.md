@@ -39,6 +39,10 @@ fn main() {
     app.run();
 }
 ```
+# Step 3 - Generating some sound
+
+Before we populate our window with widgets, let's first write the code that will generate some sound.
+
 First we'll start a new thread for the audio generation, get the default host and output device from cpal, and then call a `run` function that will generate the audio, which we'll write next. Add the following code to the beginning of our main function:
 
 ```Rust
