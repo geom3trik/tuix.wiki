@@ -128,7 +128,7 @@ Inside our run function are values for note, which is either 0.0 for off or 1.0 
 
 If we run our app now with `cargo run`, a window should appear and you should hear a tone played continuously until we close the window.
 
-# Step 4 - Creating the control widget
+# Step 4 - Creating the controller widget
 Preferably we would like the tone to only play when a key is pressed. To do this we're going to create a new custom widget that will be in charge of receiving mouse and keyboard events, as well as events from other widgets, and to generate and send messages from the main thread to the audio thread to control our oscillator.
 
 First we'll define the messages that can be sent to the audio thread with an enum:
@@ -225,7 +225,7 @@ let app = Application::new(|win_desc, state, window|{
 
 If we run our app again now with `cargo run` nothing will have changed. This is because although we are sending messages, our audio thread isn't set up to receive them yet.
 
-# Step 5 - Receiving Messages
+# Step 5 - Reacting to messages
 
 Now that messages are being sent by our `Controller`, we need to modify the code in our `run` function to receive these events and change our oscillator note value. Modify the `run` function to look like the following:
 
@@ -334,7 +334,7 @@ thread::spawn(move || {
 
 If we run this now the tone should play when we hit the Z key.
 
-# Step 6 - Adding a control knob
+# Step 6 - Adding control knobs
 
 Time to add some control's for the amplitude and frequency of our simple oscillator. First, add some entity id's to the Controller widget for the different knobs:
 
@@ -423,3 +423,5 @@ And add this line inside the `Application::new()` closure, before the call to `C
 ```Rust
 state.style.parse_theme(THEME);
 ```
+
+Running the app now should show a a pair of control knobs, each with a label above and a textbox below.
