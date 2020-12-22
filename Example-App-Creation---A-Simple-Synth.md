@@ -1,4 +1,4 @@
-In this tutorial we'll create a very simple audio synthesiser application from scratch.
+In this tutorial we'll create a very simple audio synthesiser application from scratch. 
 
 
 # Step 1 - Create a new rust project
@@ -372,7 +372,7 @@ impl BuildHandler for Controller {
                 .set_width(Length::Pixels(50.0))
         );
 
-        self.amplitude_knob = ValueKnob::new("Frequency", 440.0, 0.0, 2000.0).build(state, row, |builder|
+        self.frequency_knob = ValueKnob::new("Frequency", 440.0, 0.0, 2000.0).build(state, row, |builder|
             builder
                 .set_width(Length::Pixels(50.0))
         );
@@ -425,3 +425,32 @@ state.style.parse_theme(THEME);
 ```
 
 Running the app now should show a a pair of control knobs, each with a label above and a textbox below.
+
+# Step 7 - Connecting the control knobs
+
+No that we have some control knob widgets for amplitude and frequency, we need to send some messages to the audio thread when the values of the knobs change. When a control knob is used a `SliderEvent::ValueChanged` event is sent down the hierarchy from the root to the knob. We can intercept this event in our `Controller` widget by adding the following code to the `on_event` function in the `EventHandler` implimentation. 
+
+```Rust
+...
+if let Some(slider_event) = event.message.downcast::<SliderEvent>() {
+    match slider_event {
+        
+        SliderEvent::ValueChanged(_, val) => {
+            if event.target == self.amplitude_knob {
+                self.command_sender.send(Message::Amplitude(*val)).unwrap();
+            }
+
+            if event.target == self.frequency_knob {
+                self.command_sender.send(Message::Frequency(*val)).unwrap();
+            }
+        }
+
+        _=> {}
+    }
+}
+...
+```
+
+And that's it! If we run our app now and press the Z key to play the tone we can now change the amplitude and frequency of the tone using the two control knobs while the tone is playing.
+
+
