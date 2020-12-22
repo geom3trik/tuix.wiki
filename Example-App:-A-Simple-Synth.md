@@ -40,7 +40,7 @@ use std::thread;
 fn main() {
     let app = Application::new(|win_desc, state, window|{
         
-        win_desc.with_title("Audio Synth")
+        win_desc.with_title("Audio Synth").with_inner_size(200, 120)
     
     });
 
