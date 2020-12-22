@@ -1,4 +1,4 @@
-In this tutorial we'll create a very simple audio synthesiser application from scratch. 
+In this tutorial we'll create a very simple audio synthesiser application from scratch.
 
 
 # Step 1 - Create a new rust project
@@ -26,8 +26,16 @@ To start with we'll just create an empty window application using tuix with the 
 
 ```Rust
 extern crate tuix;
+extern crate cpal;
 
-use tuix::{Application};
+use tuix::{Application, BuildHandler, EventHandler, State, Entity, Event, WindowEvent, MouseButtonState, VirtualKeyCode, SliderEvent};
+
+use tuix::widgets::{HBox, ValueKnob};
+use tuix::style::{JustifyContent, AlignItems, Length};
+
+use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
+
+use std::thread;
 
 fn main() {
     let app = Application::new(|win_desc, state, window|{
@@ -39,6 +47,9 @@ fn main() {
     app.run();
 }
 ```
+
+To save some time the things we'll need from the tuix library have also been included at the top of the file.
+
 # Step 3 - Generating some sound
 
 Before we populate our window with widgets, let's first write the code that will generate some sound.
@@ -428,7 +439,7 @@ Running the app now should show a a pair of control knobs, each with a label abo
 
 # Step 7 - Connecting the control knobs
 
-No that we have some control knob widgets for amplitude and frequency, we need to send some messages to the audio thread when the values of the knobs change. When a control knob is used a `SliderEvent::ValueChanged` event is sent down the hierarchy from the root to the knob. We can intercept this event in our `Controller` widget by adding the following code to the `on_event` function in the `EventHandler` implimentation. 
+Now that we have some control knob widgets for amplitude and frequency, we need to send some messages to the audio thread when the values of the knobs change. When a control knob is used a `SliderEvent::ValueChanged` event is sent down the hierarchy from the root to the knob. We can intercept this event in our `Controller` widget by adding the following code to the `on_event` function in the `EventHandler` implimentation. 
 
 ```Rust
 ...
