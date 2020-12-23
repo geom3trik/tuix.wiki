@@ -52,3 +52,14 @@ There are four types of event propagation:
 - `Up`: The event propagates up from the target to the root.
 - `Fall`: The event propagates from the target down the branch to the last leaf widget.
 - `Direct`: The event is sent directly to the target and no other widgets.
+
+# Sending Events
+
+Events are sent using the `state` like so:
+```Rust
+state.insert_event(Event::new(CalculatorEvent::Digit('0')).target(entity));
+```
+This is from the `calculator.rs` example and shows how to send a custom event. 
+
+# Window Events
+
