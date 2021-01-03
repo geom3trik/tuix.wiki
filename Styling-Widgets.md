@@ -33,6 +33,7 @@ button {
     background-color: #643232;
 }
 ```
+To include CSS into an aplication, use the 'state.style.parse_theme(THEME)' function, where THEME is the CSS string. You can include CSS in a separate file and then use the `include_str!()` macro.
 
 ## Supported Style Properties
 
