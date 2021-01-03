@@ -21,7 +21,7 @@ The `on_build()` function has 3 parameters, a mutable reference to the widget in
 
 The `BuildHandler` trait has an associated type called `Ret` which is the return type for the `on_build` function. Usually, this return type is `Entity`, which is then returned by the `build()` function of a widget and used to pass to other widgets as the parent entity ID. However, in some cases the return type is a tuple of `Entity`, e.g. `(Entity, Entity)`. This is useful for container widgets which are made up of multiple sub-widgets, both of which can be parents to other widgets that you might add to them. For example, a tab bar header and tab bar container.
 
-```
+```Rust
 let (tab_bar, tab_container) = TabContainer::new().build(state, body, |builder| builder);
 ```
 
