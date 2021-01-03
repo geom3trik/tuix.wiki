@@ -25,7 +25,16 @@ pub struct Event {
 
 ## Message
 
-A message is any rust `struct` or `enum` that implements `Debug`, `Clone` and `PartialEq`.
+A message is any rust `struct` or `enum` that implements `Debug`, `Clone` and `PartialEq`. Below is an example of a message enum used by the `Textbox` widget:
+
+```
+#[derive(Debug, Clone, PartialEq)]
+pub enum TextboxEvent {
+    SetValue(String),
+    ValueChanged(String),
+}
+
+The `SetValue` variant is used to tell the textbox to change its value and originates from another widget. The `ValueChanged` variant is emitted by the textbox when the user changes the text inside the textbox.
 
 # Receiveing Events
 
@@ -33,7 +42,7 @@ Events are received by a widget through the `on_event()` function within the `Ev
 
 ```Rust
 if let Some(window_event) = event.message.downcast::<WindowEvent>() {
-    // Do something with the window_event, like matching on it
+    // Do something with the window_event, like matching on the different variants
 }
 ```
 
